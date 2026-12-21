@@ -1,4 +1,4 @@
-# MATHLAB FLOOD INTELLIGENCE
+# FLOOD INTELLIGENCE
 
 An intermediate-level SYBSc Computer Science educational project demonstrating mathematical flood-risk simulation and Dijkstra route comparison on a synthetic 25 × 25 grid.
 
@@ -14,6 +14,8 @@ An intermediate-level SYBSc Computer Science educational project demonstrating m
 
 ## Requirements
 Windows 10/11, Python 3.10+, and an internet connection for Leaflet and OpenStreetMap map tiles.
+
+The project includes `gunicorn` for the Render deployment and `requests` for the optional Open-Meteo forecast adapter. The forecast adapter is separate from the manual-input simulation unless it is explicitly connected to the interface.
 
 ## Run in VS Code (PowerShell)
 Open this folder in VS Code, choose Terminal → New Terminal, then run:
@@ -40,7 +42,7 @@ Open **http://127.0.0.1:5000**. Keep the terminal open while using the app. Alte
 1. Select a city from the list, or type a city/place in the location search box and press Enter (or click the search icon). Location search is limited to India.
 2. Adjust rainfall, river flow, dam release and duration. The overlay refreshes automatically.
 3. Click a grid cell on the map to select the start, then click a different cell for the destination.
-4. Press **Calculate rescue routes**.
+4. Press **Calculate candidate routes**.
 5. Compare the solid blue distance-priority path with the dashed amber risk-penalized path.
 6. Use **Clear selection** to begin again.
 
@@ -121,29 +123,3 @@ These values are illustrative test inputs, not live observations or forecasts.
 - The simulation grid is an abstract mathematical space. Candidate paths are not real road-network routes or emergency evacuation instructions.
 - Cell size (0.5 km), normalization caps and drainage coefficient are illustrative assumptions and require calibration and validation before scientific or operational use.
 - **Educational use only. Never use this application for real flood warnings, evacuation, rescue dispatch or emergency decisions. Follow official authorities and emergency services.**
-
-
-## Deploy online with Render (Android access from anywhere)
-
-1. Create a GitHub account at https://github.com/ if you do not already have one.
-2. Create a **new public repository** named `mathlab-flood-intelligence` (or use a private repository if your Render plan supports it).
-3. Extract this project ZIP. In the GitHub repository choose **Add file → Upload files**, upload the *contents* of the `MATHLAB_FLOOD_INTELLIGENCE` folder (not the outer folder), and commit the files.
-4. Sign in at https://render.com/ using GitHub.
-5. In Render choose **New → Web Service**, connect your `mathlab-flood-intelligence` repository, and configure:
-   - Runtime: **Python**
-   - Build command: `pip install -r requirements.txt`
-   - Start command: `gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120`
-   - Instance: choose an available plan (a free instance may sleep when idle; check Render's current plan terms).
-6. Click **Create Web Service** and wait for the deployment to finish. Render will provide a public HTTPS address such as `https://your-service-name.onrender.com`.
-7. Open that HTTPS address on your Android phone using Chrome. It will work over mobile data or any Wi-Fi connection.
-
-### Updating the online app
-After changing files in VS Code, upload/commit the changes to the same GitHub repository. Render can automatically redeploy when it detects a new commit.
-
-### Important deployment notes
-- Keep `app.py`, `math_engine.py`, `requirements.txt`, `Procfile`, `templates/`, and `static/` at the repository root as shown.
-- Do not use Flask's development server or `debug=True` for public hosting. Render starts the app with Gunicorn using the `Procfile` command.
-- The app does not need a database for its current simulation features.
-- The OpenStreetMap basemap and Nominatim place search need internet access. Follow the public Nominatim usage policy; do not send frequent automated searches.
-- A public URL means anyone who has the link may access the demo. Do not enter private or sensitive information.
-- This remains an educational simulation, not a real flood alert or verified evacuation service.

@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MATHLAB | Flood Intelligence</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FLOOD INTELLIGENCE</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
 <body><div class="app-shell"><aside class="sidebar">
-<div class="brand"><div class="brand-mark">M</div><div><div class="eyebrow">MATHEMATICAL SIMULATION LAB</div><h1>MATHLAB</h1><p>FLOOD INTELLIGENCE</p></div></div>
+<div class="brand"><h1>FLOOD INTELLIGENCE</h1></div>
 <section class="control-section"><div class="section-heading">01 / SIMULATION INPUTS <i class="live-dot"></i></div>
 <label class="control-label" for="rainfall">Rainfall <strong id="rainfall-value">40 mm</strong></label><input id="rainfall" type="range" min="0" max="300" step="5" value="40"><div class="range-scale"><span>0 mm</span><span>300 mm</span></div>
 <label class="control-label" for="river-flow">River flow <strong id="river-flow-value">500 m³/s</strong></label><input id="river-flow" type="range" min="0" max="3000" step="50" value="500"><div class="range-scale"><span>0 m³/s</span><span>3000 m³/s</span></div>
@@ -18,15 +18,15 @@
 <div class="location-search-row"><input id="location-search" class="location-input" type="search" placeholder="e.g. Kolhapur, Maharashtra" autocomplete="off"><button id="location-search-button" type="button" class="search-button" aria-label="Search location">⌕</button></div>
 <p id="location-status" class="hint location-hint">Choose a city or type a location and press Enter.</p>
 </section>
-<section class="selection-section"><div class="section-heading">03 / RESCUE SELECTION</div>
+<section class="selection-section"><div class="section-heading">03 / ROUTE SELECTION</div>
 <div class="selection-card"><i class="point-symbol start-symbol"></i><div><small>START LOCATION</small><strong id="start-label">Not selected</strong></div></div>
 <div class="selection-card"><i class="point-symbol end-symbol"></i><div><small>DESTINATION</small><strong id="destination-label">Not selected</strong></div></div>
 <p class="hint">Click the map once to set a start point, then click again to set a destination.</p>
-<button id="route-button" class="primary-button" disabled>Calculate rescue routes <span>↗</span></button><button id="clear-button" class="secondary-button">Clear selection</button></section>
+<button id="route-button" class="primary-button" disabled>Calculate candidate routes <span>↗</span></button><button id="clear-button" class="secondary-button">Clear selection</button></section>
 <section class="risk-section"><div class="section-heading">04 / SIMULATED FLOOD RISK</div><div class="risk-score"><strong id="risk-score">--</strong><span>/ 100</span><span id="risk-category" class="risk-pill">Awaiting inputs</span></div><div class="risk-meter"><div id="risk-meter-fill"></div></div><p class="risk-caption">Average mathematical risk index across 625 synthetic grid cells.</p></section>
 <div class="sidebar-footer"><i class="status-indicator"></i> SIMULATION ENGINE READY <span class="version">v1.0</span></div></aside>
-<main class="main-panel"><header class="topbar"><div><div class="eyebrow">LIVE SCENARIO VIEW</div><h2>Pune flood-risk field</h2></div><div class="map-meta"><span class="map-chip">25 × 25 GRID</span><span class="map-chip">OPENSTREETMAP</span></div></header>
-<div class="map-wrap"><div id="map" aria-label="Interactive Pune flood simulation map"></div>
+<main class="main-panel"><header class="topbar"><div><div class="eyebrow">LIVE SCENARIO VIEW</div><h2>Flood-risk simulation field</h2></div><div class="map-meta"><span class="map-chip">25 × 25 GRID</span><span class="map-chip">OPENSTREETMAP</span></div></header>
+<div class="map-wrap"><div id="map" aria-label="Interactive flood simulation map"></div>
 <div class="map-instruction"><i class="instruction-dot"></i><span id="map-instruction-text">Select a start location on the map</span></div>
 <div class="legend"><div class="legend-title">FLOOD-RISK LEVEL</div><div class="legend-row"><i class="swatch low"></i>Low <span>0–24</span></div><div class="legend-row"><i class="swatch moderate"></i>Moderate <span>25–49</span></div><div class="legend-row"><i class="swatch high"></i>High <span>50–74</span></div><div class="legend-row"><i class="swatch severe"></i>Severe <span>75–100</span></div><div class="legend-divider"></div><div class="legend-row"><i class="line-swatch distance"></i>Distance-priority</div><div class="legend-row"><i class="line-swatch safer"></i>Risk-penalized</div></div></div>
 <footer class="map-footer"><span><b>DEMO REGION</b> <span id="current-city">Pune, Maharashtra, India</span></span><span id="route-summary">Choose two points to compare candidate routes</span></footer>

@@ -1,11 +1,11 @@
-# MATHLAB FLOOD INTELLIGENCE — Academic Project Notes
+# FLOOD INTELLIGENCE — Academic Project Notes
 
 **Course:** SYBSc Computer Science  
 **Project type:** Mathematical modelling and interactive simulation  
 **Default demonstration:** Pune, Maharashtra
 
 ## Abstract
-MATHLAB Flood Intelligence is an educational browser-based flood-scenario laboratory. It demonstrates weighted normalized risk scoring, spatial matrices, terrain adjustment, numerical time integration, graph routing, sensitivity analysis and a synthetic machine-learning experiment.
+FLOOD INTELLIGENCE is an educational browser-based flood-scenario laboratory. It demonstrates weighted normalized risk scoring, spatial matrices, terrain adjustment, numerical time integration, graph routing, sensitivity analysis and a synthetic machine-learning experiment.
 
 ## Problem statement
 Mathematical methods are easier to understand when learners can manipulate variables and observe how equations and algorithms change outputs. The project links core numerical and computational methods to a simplified urban flood-risk scenario.

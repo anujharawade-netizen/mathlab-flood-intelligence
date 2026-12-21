@@ -9,7 +9,7 @@ def index():
 
 @app.get('/api/health')
 def health():
-    return jsonify({'status': 'ok', 'project': 'MATHLAB FLOOD INTELLIGENCE'})
+    return jsonify({'status': 'ok', 'project': 'FLOOD INTELLIGENCE'})
 
 @app.post('/api/simulate')
 def simulate():
