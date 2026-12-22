@@ -48,3 +48,13 @@ The project combines mathematical modelling and software engineering in a practi
 
 ## Safety statement
 Never use the displayed score, map or candidate grid routes for real-world emergency decisions. Operational use requires verified hydrological and geographic data, validated hydraulic modelling, road-network information and expert review.
+
+
+## Road route comparison extension
+
+- OpenStreetMap road data is used by OSRM to return drivable road route geometry, distance, and estimated duration.
+- The shortest route is the returned route with minimum road distance.
+- For each returned route, the application samples the synthetic flood-risk grid and calculates mean risk.
+- Weighted route cost: `C = d × (1 + λR/100)`, where `d` is distance in kilometres, `R` is mean simulated risk (0–100), and `λ = 2` is the risk-importance factor.
+- The lowest-cost route is selected from the alternatives supplied by OSRM. It is not guaranteed to be globally optimal for this custom cost because OSRM generates the road alternatives independently of the flood-risk model.
+- The road route is not proof of a safe or open road. Live flood sensors, verified road closures, and official emergency information would be required for real-world use.

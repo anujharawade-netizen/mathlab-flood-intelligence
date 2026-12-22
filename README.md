@@ -123,3 +123,12 @@ These values are illustrative test inputs, not live observations or forecasts.
 - The simulation grid is an abstract mathematical space. Candidate paths are not real road-network routes or emergency evacuation instructions.
 - Cell size (0.5 km), normalization caps and drainage coefficient are illustrative assumptions and require calibration and validation before scientific or operational use.
 - **Educational use only. Never use this application for real flood warnings, evacuation, rescue dispatch or emergency decisions. Follow official authorities and emergency services.**
+
+
+## Road routing extension
+
+The map now requests driving routes from the public OSRM routing demo server using the selected start and destination coordinates. It displays the shortest returned road route and the returned alternative with the lowest weighted cost. The weighted score is:
+
+`weighted_cost = distance_km * (1 + 2 * mean_simulated_risk / 100)`
+
+Mean simulated risk is sampled from the project's synthetic 25 × 25 risk grid along each returned route. This is an educational comparison only. It is not a verified road-flood forecast, live road-closure check, or emergency evacuation recommendation. OSRM alternatives are limited to routes returned by its routing service; the lowest weighted-cost route is only the best among those alternatives. An internet connection is required for road routing.
